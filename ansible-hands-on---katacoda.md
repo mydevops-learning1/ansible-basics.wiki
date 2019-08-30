@@ -10,32 +10,30 @@
 
 **Fourth hands on - writing a playbook** <br><br>
 
----
-- name: Install nginx
-  hosts: all
+--- <br>
+**- name: Install nginx**<br>
+    hosts: all<br>
+    become: true<br>
+    tasks:<br>
+     - shell: apt-get upgrade -y; apt-get update<br>
 
-  become: true
+**- name: Install nginx**<br>
+    apt:<br>
+      name: nginx<br>
+      state: latest<br>
 
-  tasks:
-  - shell: apt-get upgrade -y; apt-get update
+  **- name: Start NGiNX**<br>
+    service:<br>
+      name: nginx<br>
+      state: started<br>
 
-  - name: Install nginx
-    apt:
-      name: nginx
-      state: latest
+  **- name: Install PostgreSQL**<br>
+    apt:<br>
+      name: postgresql<br>
+      state: latest<br>
 
-  - name: Start NGiNX
-    service:
-      name: nginx
-      state: started
-
-  - name: Install PostgreSQL
-    apt:
-      name: postgresql
-      state: latest
-
-  - name: Start PostgreSQL
-    service:
-      name: postgresql
-      state: started
+  **- name: Start PostgreSQL**<br>
+    service:<br>
+      name: postgresql<br>
+      state: started<br>
 ...
