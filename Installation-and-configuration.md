@@ -9,6 +9,6 @@
          ^ uncomment the **passwordauthentication: yes** and comment **passwordauthrntication: no**<br>
          ^ esc + :wq<br>
    * useradd ansible
-   * passwd ansible
+   * passwd ansible<br>
          ^ give some password of your choice<br>
    * 
