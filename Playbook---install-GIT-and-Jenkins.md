@@ -48,5 +48,3 @@
 
 
 
-
-![image](C:\Users\chitt\Pictures\devops-assignment screenshots)
