@@ -5,10 +5,10 @@
    * sudo yum install ansible -y
    * ansible --version
    * sudo su - (to  go to root mode)
-   * vi /etc/ssh/sshd_config
-         ^ uncomment the **passwordauthentication: yes **and comment **passwordauthrntication: no**
-         ^ esc + :wq
+   * vi /etc/ssh/sshd_config<br>
+         ^ uncomment the **passwordauthentication: yes** and comment **passwordauthrntication: no**<br>
+         ^ esc + :wq<br>
    * useradd ansible
    * passwd ansible
-         ^ give some password of your choice
+         ^ give some password of your choice<br>
    * 
