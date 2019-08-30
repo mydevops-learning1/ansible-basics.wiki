@@ -15,6 +15,7 @@
          ^ add **ansible ALL=NOPASSWD: ALL** below the line **root ALL=(ALL) ALL** <br>
          ^ esc + :wq!
    * systemctl restart sshd <br> <br>
+
 3. Go to Slave instance and do the following : <br>
    * sudo su - (to  go to root mode)
    * vi /etc/ssh/sshd_config<br>
@@ -32,4 +33,11 @@
     * sudo su ansible
     * cd ~
     * ssh-keygen  (press enter 3 times to generate the id_rsa and id_rsa.pub keys)
-    * ssh-copy-id -i ansible@10.128.0.9 
+    * ssh-copy-id -i ansible@xx.xx.xx.xx (ip address of slave)
+    * vi /etc/ansible/hosts
+        ^ enter the slave ip 
+        ^ esc + wq  <br> <br>
+
+5. ansible -m ping <slaveip>
+
+""if you get a sucess message, then the connection is establed**
