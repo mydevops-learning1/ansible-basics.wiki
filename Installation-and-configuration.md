@@ -38,6 +38,6 @@
         ^ enter the slave ip 
         ^ esc + wq  <br> <br>
 
-5. ansible -m ping <slaveip>
+5. ansible -m ping <slaveip> <br>
 
-""if you get a sucess message, then the connection is establed**
+**if you get a sucess message, then the connection is establed**
