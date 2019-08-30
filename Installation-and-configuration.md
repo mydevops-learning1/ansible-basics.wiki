@@ -34,8 +34,8 @@
     * cd ~
     * ssh-keygen  (press enter 3 times to generate the id_rsa and id_rsa.pub keys)
     * ssh-copy-id -i ansible@xx.xx.xx.xx (ip address of slave)
-    * vi /etc/ansible/hosts
-        ^ enter the slave ip 
+    * vi /etc/ansible/hosts <br>
+        ^ enter the slave ip <br>
         ^ esc + wq  <br> <br>
 
 5. ansible -m ping <slaveip> <br>
