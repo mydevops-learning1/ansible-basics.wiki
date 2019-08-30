@@ -27,3 +27,9 @@
          ^ add **ansible ALL=NOPASSWD: ALL** below the line **root ALL=(ALL) ALL** <br>
          ^ esc + :wq!
    * systemctl restart sshd <br> <br>
+
+4. Goto Master instance <br>
+    * sudo su ansible
+    * cd ~
+    * ssh-keygen  (press enter 3 times to generate the id_rsa and id_rsa.pub keys)
+    * ssh-copy-id -i ansible@10.128.0.9 
