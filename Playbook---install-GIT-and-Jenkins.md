@@ -1,3 +1,4 @@
+
 ---<br>
 - name: Demo for SampleApp-Server<br>
   hosts: all<br>
@@ -44,3 +45,8 @@
       become: yes<br>
       become_method: sudo<br>
       command: cat /var/lib/jenkins/secrets/initialAdminPassword<br>
+
+
+
+
+![image](C:\Users\chitt\Pictures\devops-assignment screenshots)
