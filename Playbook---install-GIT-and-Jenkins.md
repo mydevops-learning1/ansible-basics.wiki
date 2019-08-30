@@ -1,46 +1,46 @@
----
-- name: Demo for SampleApp-Server
-  hosts: all
-  gather_facts: true
-  become: yes
-  become_method: sudo
-  tags: [jenkins]
+---<br>
+- name: Demo for SampleApp-Server<br>
+  hosts: all<br>
+  gather_facts: true<br>
+  become: yes<br>
+  become_method: sudo<br>
+  tags: [jenkins]<br>
    
-  tasks:
-    - name: Update the software package repository
-      yum:
-        name: "*"
-        update_cache: yes
-    - name: Install dependencies
-      package:
-        name: "{{ item }}"
-        state: present
-      with_items:
-        - java-1.8.0-openjdk
-        - git
-        - texlive-latex
-        - wget
-        - deltarpm
-    - name: Download jenkins repo
-      command: wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
-    - name: Import Jenkins CI key
-      rpm_key:
-       key: https://pkg.jenkins.io/redhat-stable/jenkins.io.key
-       state: present
-    - name: Install Jenkins
-      yum:
-        name: "jenkins"
-        state: present
-    - name: Allow port 8080
-      shell: iptables -I INPUT -p tcp --dport 8080 -m state --state NEW,ESTABLISHED -j ACCEPT
-    - name: Start the server
-      service:
-        name: jenkins
-        state: started
-    - wait_for:
-        port: 8080
-        command: cat /var/lib/jenkins/secrets/initialAdminPassword
-    - name: Get Admin Password
-      become: yes
-      become_method: sudo
-      command: cat /var/lib/jenkins/secrets/initialAdminPassword
+  tasks:<br>
+    - name: Update the software package repository<br>
+      yum:<br>
+        name: "*"<br>
+        update_cache: yes<br>
+    - name: Install dependencies<br>
+      package:<br>
+        name: "{{ item }}"<br>
+        state: present<br>
+      with_items:<br>
+        - java-1.8.0-openjdk<br>
+        - git<br>
+        - texlive-latex<br>
+        - wget<br>
+        - deltarpm<br>
+    - name: Download jenkins repo<br>
+      command: wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo<br>
+    - name: Import Jenkins CI key<br>
+      rpm_key:<br>
+       key: https://pkg.jenkins.io/redhat-stable/jenkins.io.key<br>
+       state: present<br>
+    - name: Install Jenkins<br>
+      yum:<br>
+        name: "jenkins"<br>
+        state: present<br>
+    - name: Allow port 8080<br>
+      shell: iptables -I INPUT -p tcp --dport 8080 -m state --state NEW,ESTABLISHED -j ACCEPT<br>
+    - name: Start the server<br>
+      service:<br>
+        name: jenkins<br>
+        state: started<br>
+    - wait_for:<br>
+        port: 8080<br>
+        command: cat /var/lib/jenkins/secrets/initialAdminPassword<br>
+    - name: Get Admin Password<br>
+      become: yes<br>
+      become_method: sudo<br>
+      command: cat /var/lib/jenkins/secrets/initialAdminPassword<br>
