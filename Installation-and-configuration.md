@@ -13,7 +13,7 @@
          ^ give some password of your choice<br>
    * vi /etc/sudoers <br>
          ^ add **ansible ALL=NOPASSWD: ALL** below the line **root ALL=(ALL) ALL** <br>
-         ^ esc + :wq!
+         ^ esc + :wq <br>
    * systemctl restart sshd <br> <br>
 
 3. Go to Slave instance and do the following : <br>
@@ -36,7 +36,7 @@
     * ssh-copy-id -i ansible@xx.xx.xx.xx (ip address of slave)
     * vi /etc/ansible/hosts <br>
         ^ enter the slave ip <br>
-        ^ esc + wq  <br> <br>
+        ^ esc + :wq  <br> <br>
 
 5. ansible -m ping <slaveip> <br>
 
