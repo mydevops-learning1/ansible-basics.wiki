@@ -11,4 +11,6 @@
    * useradd ansible
    * passwd ansible<br>
          ^ give some password of your choice<br>
-   * 
+   * vi /etc/sudoers <br>
+         ^ add **ansible ALL=NOPASSWD: ALL** below the line **root ALL=(ALL) ALL** <br>
+         ^ esc + :wq!
