@@ -5,7 +5,7 @@
 3. ansible host01 -i myhosts -m service -a "name=sudo state=stopped"
 4. ansible host01 -i myhosts -m service -a "name=sudo state=stared"
 5. ansible host01 -i myhosts -m command -a "mkdir myRemoteFolder"
-6. ansible host01 -i myhosts -m command -a "ls"
+6. ansible host01 -i myhosts -m command -a "ls"<br><br><br>
 
 
 **Fourth hands on - writing a playbook** <br><br>
