@@ -8,6 +8,38 @@
 6. ansible host01 -i myhosts -m command -a "ls"<br><br><br>
 
 
+** scenario  -3 - when clause**<br>
+
+step1 <br>
+ensure you are in the directory   /home/scrapbook/tutorial <br>
+ansible host01  -i myhosts -m command -a "mkdir /home/ubuntu/folder1"<br><br>
+
+step 2<br>
+touch somefile.j2<br><br>
+
+stpe 3<br>
+---<br>
+- name: copy file from source to destination<br>
+  hosts: all<br>
+  become: true<br>
+  tasks:<br>
+    - name: Check that the somefile.j2 exists<br>
+      stat:<br>
+        path: /home/ubuntu/folder1<br>
+      register: stat_result<br>
+
+    - name: Copy the file, if it doesnt exist already<br>
+      template:<br>
+        src: /home/scrapbook/tutorial/somefile.j2<br>
+        dest: /home/ubuntu/folder1<br>
+      when: stat_result.stat.exists == False<br><br>
+
+step 4<br>
+click continue button<br>
+
+
+
+
 **Fourth hands on - writing a playbook** <br><br>
 
 --- <br>
