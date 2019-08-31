@@ -8,7 +8,7 @@
 6. ansible host01 -i myhosts -m command -a "ls"<br><br><br>
 
 
-** scenario  -3 - when clause**<br>
+**Third hands on - when clause**<br>
 
 step1 <br>
 ensure you are in the directory   /home/scrapbook/tutorial <br>
@@ -35,7 +35,7 @@ stpe 3<br>
       when: stat_result.stat.exists == False<br><br>
 
 step 4<br>
-click continue button<br>
+click continue button<br><br><br>
 
 
 
